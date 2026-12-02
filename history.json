@@ -3,7 +3,7 @@
   "syncMode": "automatic",
   "syncStatus": "ok",
   "source": "server-history-and-canonical-chain-receipts",
-  "asOf": "2026-12-02T06:14:17.155Z",
+  "asOf": "2026-12-02T06:19:35.387Z",
   "timezone": "Asia/Shanghai",
   "accountingStatus": "native-currency-reconciled",
   "coverage": "Robot local history only; incremental sync; QKI/WQKI and USDT remain separate",
@@ -11731,6 +11731,30 @@
       ],
       "inputAmount": "11.053796",
       "outputAmount": "11.517442",
+      "outputAsset": "USDT"
+    },
+    {
+      "hash": "0x4456d0e6cc9c411dc162bf2a779c662a475a2e9eb1edd11bac9e8da8dd7205a1",
+      "kind": "swap",
+      "status": "success",
+      "gasQKI": "0.102256",
+      "at": "2026-12-02T06:15:38.000Z",
+      "reconciled": true,
+      "localAt": "2026-12-02T06:15:38.380Z",
+      "blockNumber": 38320953,
+      "blockHash": "0xc8355f9f4b3cca680bccfe92b834152c8a9e125445cbaacbc57a211403e5e8d7",
+      "grossQKI": "0",
+      "grossUSDT": "0.84835",
+      "reconciliation": "canonical-receipt-and-token-transfers",
+      "baseSymbol": "USDT",
+      "path": [
+        "0xDF0e293CC3c7bA051763FF6b026DA0853D446E38",
+        "0x835F6dF988B6f51c9477D49e96aDBbc644ba97a2",
+        "0x5c8426a122Bf473a068e6D9Dd5d2D624CbF958f9",
+        "0xDF0e293CC3c7bA051763FF6b026DA0853D446E38"
+      ],
+      "inputAmount": "22.910977",
+      "outputAmount": "23.759327",
       "outputAsset": "USDT"
     }
   ]
