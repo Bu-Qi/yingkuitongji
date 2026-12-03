@@ -3,7 +3,7 @@
   "syncMode": "automatic",
   "syncStatus": "ok",
   "source": "server-history-and-canonical-chain-receipts",
-  "asOf": "2026-12-03T23:30:47.989Z",
+  "asOf": "2026-12-03T23:36:09.712Z",
   "timezone": "Asia/Shanghai",
   "accountingStatus": "native-currency-reconciled",
   "coverage": "Robot local history only; incremental sync; QKI/WQKI and USDT remain separate",
@@ -12720,6 +12720,68 @@
       "inputAmount": "15.377663",
       "outputAmount": "15.801861",
       "outputAsset": "USDT"
+    },
+    {
+      "hash": "0x4887ec53811028305b9a223b721ab98973cfa1a148eaf8bb1dc9ee65d93114e4",
+      "kind": "swap",
+      "status": "success",
+      "gasQKI": "0.104242",
+      "at": "2026-12-03T23:32:00.000Z",
+      "reconciled": true,
+      "localAt": "2026-12-03T23:32:00.665Z",
+      "blockNumber": 38327752,
+      "blockHash": "0xd695093c00575868548d508a7b6ce1a7813fc6f6c2a73034cec2890a69d43bcd",
+      "grossQKI": "0.330106091545655488",
+      "grossUSDT": "0",
+      "reconciliation": "canonical-receipt-and-token-transfers",
+      "baseSymbol": "QKI",
+      "path": [
+        "0x835F6dF988B6f51c9477D49e96aDBbc644ba97a2",
+        "0xE8377eCb0F32f0C16025d5cF360D6C9e2EA66Adf",
+        "0xDF0e293CC3c7bA051763FF6b026DA0853D446E38",
+        "0x835F6dF988B6f51c9477D49e96aDBbc644ba97a2"
+      ],
+      "inputAmount": "19.923560751180783119",
+      "outputAmount": "20.253666842726438607",
+      "outputAsset": "WQKI"
+    },
+    {
+      "hash": "0x414c756c32f0474a456b65e78223a4c790e2de20760982c067bbd47950e353da",
+      "kind": "withdraw",
+      "status": "success",
+      "gasQKI": "0.0149056",
+      "at": "2026-12-03T23:32:05.000Z",
+      "reconciled": true,
+      "localAt": "2026-12-03T23:32:05.649Z",
+      "blockNumber": 38327753,
+      "blockHash": "0xc9513f559d53592b22f7ccf53650da120846fa33a1042d27b864442bd867a77a",
+      "grossQKI": "0",
+      "grossUSDT": "0",
+      "reconciliation": "canonical-receipt"
+    },
+    {
+      "hash": "0xbff17c10bff695ef032eaaf301a2271ecc65ae5b573ba6e14eab57b2155eace9",
+      "kind": "swap",
+      "status": "success",
+      "gasQKI": "0.0995388",
+      "at": "2026-12-03T23:32:15.000Z",
+      "reconciled": true,
+      "localAt": "2026-12-03T23:32:15.205Z",
+      "blockNumber": 38327755,
+      "blockHash": "0x3367ed62eab455f4f6c85adf93d34077f392c01413fb74b980dcd40e97f8321d",
+      "grossQKI": "0.269217191795682231",
+      "grossUSDT": "0",
+      "reconciliation": "canonical-receipt-and-token-transfers",
+      "baseSymbol": "QKI",
+      "path": [
+        "0x835F6dF988B6f51c9477D49e96aDBbc644ba97a2",
+        "0xf2a30F36112cE3e0b69955dAE98B35B4c351a8Db",
+        "0xDF0e293CC3c7bA051763FF6b026DA0853D446E38",
+        "0x835F6dF988B6f51c9477D49e96aDBbc644ba97a2"
+      ],
+      "inputAmount": "12.263944454476996967",
+      "outputAmount": "12.533161646272679198",
+      "outputAsset": "WQKI"
     }
   ]
 }
