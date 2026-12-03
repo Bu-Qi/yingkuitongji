@@ -3,7 +3,7 @@
   "syncMode": "automatic",
   "syncStatus": "ok",
   "source": "server-history-and-canonical-chain-receipts",
-  "asOf": "2026-12-03T01:26:57.392Z",
+  "asOf": "2026-12-03T01:32:20.088Z",
   "timezone": "Asia/Shanghai",
   "accountingStatus": "native-currency-reconciled",
   "coverage": "Robot local history only; incremental sync; QKI/WQKI and USDT remain separate",
@@ -12058,6 +12058,30 @@
       "inputAmount": "12.004367",
       "outputAmount": "12.510675",
       "outputAsset": "USDT"
+    },
+    {
+      "hash": "0x5af46750d9683ed1519e8b429c0fc6514857ab94b8770c8575c6dd4544289d2a",
+      "kind": "swap",
+      "status": "success",
+      "gasQKI": "0.0971544",
+      "at": "2026-12-03T01:27:52.000Z",
+      "reconciled": true,
+      "localAt": "2026-12-03T01:27:52.423Z",
+      "blockNumber": 38324011,
+      "blockHash": "0x310fff14925f516ea3937b8efd3d451de28a48f88c15095dd277a76cbdaedb38",
+      "grossQKI": "0.213565014783200032",
+      "grossUSDT": "0",
+      "reconciliation": "canonical-receipt-and-token-transfers",
+      "baseSymbol": "WQKI",
+      "path": [
+        "0x835F6dF988B6f51c9477D49e96aDBbc644ba97a2",
+        "0xE8377eCb0F32f0C16025d5cF360D6C9e2EA66Adf",
+        "0x5Cad8a1340E624Be90adfd787F6F3248DdF17321",
+        "0x835F6dF988B6f51c9477D49e96aDBbc644ba97a2"
+      ],
+      "inputAmount": "2.868097042309414178",
+      "outputAmount": "3.08166205709261421",
+      "outputAsset": "WQKI"
     }
   ]
 }
