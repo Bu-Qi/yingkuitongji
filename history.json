@@ -3,7 +3,7 @@
   "syncMode": "automatic",
   "syncStatus": "ok",
   "source": "server-history-and-canonical-chain-receipts",
-  "asOf": "2026-12-03T16:47:47.157Z",
+  "asOf": "2026-12-03T16:53:11.837Z",
   "timezone": "Asia/Shanghai",
   "accountingStatus": "native-currency-reconciled",
   "coverage": "Robot local history only; incremental sync; QKI/WQKI and USDT remain separate",
@@ -12552,6 +12552,54 @@
       "grossQKI": "0",
       "grossUSDT": "0",
       "reconciliation": "canonical-receipt"
+    },
+    {
+      "hash": "0xaa8cac2501c22eb8fabeb3cfe33ae8322f3330609c185fffc6bb1798fff648b4",
+      "kind": "swap",
+      "status": "success",
+      "gasQKI": "0.1031",
+      "at": "2026-12-03T16:49:37.000Z",
+      "reconciled": true,
+      "localAt": "2026-12-03T16:49:38.336Z",
+      "blockNumber": 38326911,
+      "blockHash": "0xb096092d193ac9d1f7e323b3fa9377ab88d13a3020fa6b2c3b326a92c1befcf4",
+      "grossQKI": "0.257512935861143305",
+      "grossUSDT": "0",
+      "reconciliation": "canonical-receipt-and-token-transfers",
+      "baseSymbol": "QKI",
+      "path": [
+        "0x835F6dF988B6f51c9477D49e96aDBbc644ba97a2",
+        "0xE8377eCb0F32f0C16025d5cF360D6C9e2EA66Adf",
+        "0xE0F2C68c96F8F0b8C8867D657a57902fFef05C04",
+        "0x835F6dF988B6f51c9477D49e96aDBbc644ba97a2"
+      ],
+      "inputAmount": "9.279851513617060884",
+      "outputAmount": "9.537364449478204189",
+      "outputAsset": "WQKI"
+    },
+    {
+      "hash": "0x9fe69b460ee8a7052a892805c35213fe5202cd65cc0aa6cb163b4a3aef0010f5",
+      "kind": "swap",
+      "status": "success",
+      "gasQKI": "0.09604",
+      "at": "2026-12-03T16:49:44.000Z",
+      "reconciled": true,
+      "localAt": "2026-12-03T16:49:44.672Z",
+      "blockNumber": 38326912,
+      "blockHash": "0xeaa953da96cf59cd43ea7c71d470e5af0f492f4af36352d6736a1c2628a457bb",
+      "grossQKI": "0.22936607615570353",
+      "grossUSDT": "0",
+      "reconciliation": "canonical-receipt-and-token-transfers",
+      "baseSymbol": "WQKI",
+      "path": [
+        "0x835F6dF988B6f51c9477D49e96aDBbc644ba97a2",
+        "0xE0F2C68c96F8F0b8C8867D657a57902fFef05C04",
+        "0xaDfc13326CCAC637f37722fCA23b35c37A522c56",
+        "0x835F6dF988B6f51c9477D49e96aDBbc644ba97a2"
+      ],
+      "inputAmount": "0.569908040691303128",
+      "outputAmount": "0.799274116847006658",
+      "outputAsset": "WQKI"
     }
   ]
 }
