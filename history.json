@@ -3,7 +3,7 @@
   "syncMode": "automatic",
   "syncStatus": "ok",
   "source": "server-history-and-canonical-chain-receipts",
-  "asOf": "2026-12-06T11:29:51.240Z",
+  "asOf": "2026-12-06T11:40:21.290Z",
   "timezone": "Asia/Shanghai",
   "accountingStatus": "native-currency-reconciled",
   "coverage": "Robot local history only; incremental sync; QKI/WQKI and USDT remain separate",
@@ -15404,6 +15404,54 @@
       ],
       "inputAmount": "36.091944",
       "outputAmount": "36.537525",
+      "outputAsset": "USDT"
+    },
+    {
+      "hash": "0x5cdd52ea3b983ade5535c50c2cc4ae5a30e5aeb4706b381bc091db7bcd46b81a",
+      "kind": "swap",
+      "status": "success",
+      "gasQKI": "0.0981172",
+      "at": "2026-12-06T11:38:06.000Z",
+      "reconciled": true,
+      "localAt": "2026-12-06T11:38:06.337Z",
+      "blockNumber": 38339373,
+      "blockHash": "0x02df91bf159b8ddbd10d04f10101b814f759f3e479773352a0160fb2acb01c6e",
+      "grossQKI": "0",
+      "grossUSDT": "0.45366",
+      "reconciliation": "canonical-receipt-and-token-transfers",
+      "baseSymbol": "USDT",
+      "path": [
+        "0xDF0e293CC3c7bA051763FF6b026DA0853D446E38",
+        "0xf2a30F36112cE3e0b69955dAE98B35B4c351a8Db",
+        "0x835F6dF988B6f51c9477D49e96aDBbc644ba97a2",
+        "0xDF0e293CC3c7bA051763FF6b026DA0853D446E38"
+      ],
+      "inputAmount": "24.023915",
+      "outputAmount": "24.477575",
+      "outputAsset": "USDT"
+    },
+    {
+      "hash": "0xb5dfda4dcf9cee34a50aeaccf4132d667d48d04a8b248ef1f862605b089a8183",
+      "kind": "swap",
+      "status": "success",
+      "gasQKI": "0.1004296",
+      "at": "2026-12-06T11:38:18.000Z",
+      "reconciled": true,
+      "localAt": "2026-12-06T11:38:19.389Z",
+      "blockNumber": 38339375,
+      "blockHash": "0x6da9dd2dc4255ea845b05f79a8ca372dcc8ecae5ac7dd6885981fcf20418ab0a",
+      "grossQKI": "0",
+      "grossUSDT": "0.327204",
+      "reconciliation": "canonical-receipt-and-token-transfers",
+      "baseSymbol": "USDT",
+      "path": [
+        "0xDF0e293CC3c7bA051763FF6b026DA0853D446E38",
+        "0xa9ad3421c8953294367D3B2f6efb9229C690Cacb",
+        "0x835F6dF988B6f51c9477D49e96aDBbc644ba97a2",
+        "0xDF0e293CC3c7bA051763FF6b026DA0853D446E38"
+      ],
+      "inputAmount": "15.761153",
+      "outputAmount": "16.088357",
       "outputAsset": "USDT"
     }
   ]
