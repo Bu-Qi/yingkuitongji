@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://rpc1.qkirpc.org https://rpc2.qkirpc.org https://rpc3.qkirpc.org https://rpc1.qkiscan.io https://rpc2.qkiscan.io https://rpc3.qkiscan.io; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>WQKI ⇄ USDT · 库存价差</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#132f39;font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,header>div{width:min(960px,92%);margin:auto}header{background:#0c303b;color:#fff;padding:24px 0 27px}h1{font-size:clamp(26px,5vw,36px);letter-spacing:.01em;margin:8px 0;line-height:1.3}header small{font-size:13px;color:#94e7d7}header p{color:#d5e4e6;margin:6px 0 16px}button,input,select{font:inherit;font-size:16px;border:1px solid #c8d8d9;border-radius:8px;min-height:44px;padding:8px 10px;color:#15333b;background:white;max-width:100%}button{cursor:pointer;font-weight:600}button:disabled{opacity:.65;cursor:default}#go{background:#7de3c4;border-color:#7de3c4;flex:1}#auto{background:transparent;color:#e5faf4;border-color:#6c9697;flex:1}#auto[aria-pressed=true]{background:#21575d}.split{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.status{margin-top:14px;color:#cff7ec;font-size:14px}.status.bad{color:#ffc79e}h2{font-size:18px;margin:0 0 6px}p{margin:5px 0}.hint,small,footer{color:#516b73;font-size:13px}.panel,details,.item{padding:16px;border-radius:13px;background:white;border:1px solid #dce6e7;margin:12px 0}summary{cursor:pointer;font-weight:650;min-height:30px;line-height:30px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.grid label{font-size:13px;color:#37555c}input{display:block;width:100%;margin-top:4px}.tabs{display:flex;gap:4px;background:#e1eaea;padding:4px;border-radius:10px;margin:14px 0 8px}.tabs button{flex:1;background:transparent;border:0;font-size:15px;color:#4c646b}.tabs button.on{color:#095b51;background:#fff;box-shadow:0 1px 5px #193c4017}.stat{padding:10px;background:#eef6f4;border-radius:8px}.stat b{display:block;color:#104e47;font-size:19px;overflow-wrap:anywhere}.item h2{overflow-wrap:anywhere;font-size:16px}.item p{overflow-wrap:anywhere}.info{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #edf1f1;padding:6px 0;font-size:14px}.info b{text-align:right}.chip{font-size:12px;border-radius:5px;background:#fff1dc;color:#8a4906;padding:3px 7px;display:inline-block;margin:4px 3px 4px 0}.light{background:#edf3f4;color:#44606b}.edge{font-size:23px;line-height:1.4;font-weight:700;margin:8px 0;color:#344c58}.pos{color:#057361}.warn{background:#fff8ed;border-left:3px solid #b96d11;padding:10px;font-size:13px;margin-top:10px;color:#724c1e}footer{margin:20px 0 40px}a{color:#095c57}.item:last-child{margin-bottom:0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:10px;margin-top:12px}.item{margin:0}#events{padding:0;list-style:none;font-size:13px}#events li{padding:6px 0;border-top:1px solid #e2eded}#state{overflow-wrap:anywhere}b{font-weight:650}@media(max-width:440px){body{font-size:14px}.panel,details,.item{padding:13px}.grid{gap:8px}.stat b{font-size:16px}.stat{padding:8px}.grid label{font-size:12px}.tabs button{font-size:14px;padding:6px}header{padding:20px 0}header p{font-size:13px}.split{gap:7px}#auto,#go{font-size:14px}}
+</style></head><body>
+<header><div>
+<small>QKI　/　只读扫描　·　不连接钱包</small>
+<h1>WQKI ⇄ USDT</h1>
+<p>只持有这两种库存。其他代币仅作路径中转。</p>
+<div class="split"><button id="go">刷新报价</button><button id="auto" aria-pressed="false">开启连续观察</button></div>
+<div id="state" role="status" class="status">准备读取公开池储备…</div>
+</div></header>
+<main>
+<section class="panel">
+<div class="split"><h2>市场快照</h2><small id="stamp">等待区块</small></div>
+<div class="grid"><div class="stat"><small>直池中间价 · USDT</small><b id="price">—</b></div><div class="stat"><small>可计算路径 · 单向</small><b id="count">—</b></div></div>
+<p class="hint" id="coverage">按同一区块核对储备。报价缺失时不判定为零机会。</p>
+</section>
+<details id="params"><summary>模拟库存与成本　<span class="hint">可调整</span></summary>
+<p class="hint">示例数值不代表余额或实际费用。库存为 0 时关闭该卖出方向。所有输入只在本机计算。</p>
+<div class="grid">
+<label>WQKI 可卖数量<input id="w" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="50"></label>
+<label>USDT 可卖数量<input id="u" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="100"></label>
+<label>单次上限 · USDT 等值<input id="budget" type="number" min="0.000001" max="1000000" step="any" inputmode="decimal" value="100"></label>
+<label>每笔 Gas 假设 · QKI<input id="gas" type="number" min="0.000001" max="1000" step="any" inputmode="decimal" value="0.12"></label>
+<label>每笔滑点 · 基点<input id="bps" type="number" min="0" max="2500" step="1" inputmode="numeric" value="50"></label>
+<label>额外预留 · USDT<input id="buffer" type="number" min="0" max="100000" step="any" inputmode="decimal" value="0.05"></label>
+<label>关注门槛 · USDT<input id="limit" type="number" min="0" max="100000" step="any" inputmode="decimal" value="0.1"></label>
+<label>估值价 · USDT / WQKI<input id="px" type="number" min="0.000001" max="100000" step="any" inputmode="decimal" placeholder="默认直池中间价"></label>
+</div><p class="hint">100 基点 = 1%。估值价同时用于 QKI Gas 折算。应用后按新参数重新核对报价。</p>
+<button id="apply">应用并刷新</button>
+</details>
+<div class="tabs"><button class="on" id="mode0">单边换库存</button><button id="mode1">同量补回测算</button></div>
+<section class="panel">
+<div class="split"><h2 id="label">单边估值</h2><select id="direction" aria-label="兑换方向"><option value="both">双向</option><option value="WQKI">WQKI → USDT</option><option value="USDT">USDT → WQKI</option></select></div>
+<p id="why" class="hint"></p><p id="summary"></p>
+<p class="warn">池端报价未核实代币税和钱包到账。含 CCT2 的路径可能触发动态扣费和自动结算。价差只用于观察，不代表已实现利润。</p>
+</section>
+<div id="cards"></div><button id="more" hidden style="margin-top:12px;width:100%">展开更多路径</button>
+<details><summary>本次观察记录</summary><p class="hint">每个区块记录两种口径下各方向最高的路由核对值，含未核税路径。只保留当前页面最近 30 个区块，变更参数后清空。不累加为收益。</p><ul id="events"></ul></details>
+<details><summary>计算口径与限制</summary>
+<p>从公开账本近 30 天的路径提取 21 条 WQKI 与 USDT 之间的路线，含直池，反向也扫描。T 加六位字符为未知币种的固定代号。每条路线尝试 24 档等比例金额和常用金额，保留模型差额最大的一档。</p>
+<p>采用 V2 恒定乘积和每跳 0.30% 池费估算价格冲击。每种模式各方向靠前的最多 3 条路径，另用同一区块路由报价核对。未核对或不一致的路径不计入关注数。即使一致，也无法证明钱包到账或下一块仍可成交。</p>
+<p>单边模式保留换入资产，按参考价估值，承担库存价格波动。补回模式要求第一笔的保守输出足够支付另一条无共用池路线的补回成本，两笔可能分开成交。只比较独立方案，不叠加收益。两种模式都假设另有原生 QKI 支付 Gas。</p>
+<p>连续观察在页面可见时每轮结束后间隔 15 秒查询，切到后台暂停。储备变化按相邻有效快照对照，不能推断大单、交易顺序或内存池状态。页面不运行自动交易。</p>
+</details>
+<footer>仅向公开 QKI 节点读取链 ID、区块和合约报价，不读取账户。<a href="./replay.html">查看历史回放</a></footer>
+</main><script>
+const C={"routes":[["WQKI","USDT"],["WQKI","CCT2","USDT"],["WQKI","T1CE0CB","USDT"],["WQKI","QKN","USDT"],["WQKI","TDDB9E6","USDT"],["WQKI","T4FE688","USDT"],["WQKI","TAD973B","USDT"],["WQKI","T0E100A","USDT"],["WQKI","TBB164C","USDT"],["WQKI","T1A3366","TD9AA14","USDT"],["WQKI","T1A3366","USDT"],["WQKI","CCT1","USDT"],["WQKI","TF405E9","USDT"],["WQKI","T7BB814","CCT2","USDT"],["WQKI","T7BB814","TDDB9E6","USDT"],["WQKI","T956681","USDT"],["WQKI","TD17DEA","USDT"],["WQKI","TB8C96C","USDT"],["WQKI","T1A3366","T385E4B","USDT"],["WQKI","TD17DEA","CCT2","USDT"],["WQKI","TC31293","USDT"]],"f":"0x4cb5b19e8316743519072170886355b0e2c717cf","router":"0x3c91fd5247b050a1536f24d012a17a618eefbfca","rpc":["https://rpc1.qkirpc.org","https://rpc2.qkirpc.org","https://rpc3.qkirpc.org","https://rpc1.qkiscan.io","https://rpc2.qkiscan.io","https://rpc3.qkiscan.io"],"names":{"0x835f6df988b6f51c9477d49e96adbbc644ba97a2":"WQKI","0xdf0e293cc3c7ba051763ff6b026da0853d446e38":"USDT","0x25b8405c47c41b7af5a204ec4486a46de99a6f31":"GAS","0x4175aa5d372015b67ef58514414086f0f36caa7a":"CCT1","0xe8377ecb0f32f0c16025d5cf360d6c9e2ea66adf":"CCT2","0xf2a30f36112ce3e0b69955dae98b35b4c351a8db":"QKN","0x3c237cad92373b940df3c49bf88eb4cbc5f6d544":"TDDB9E6","0x662cd41a551b9815ff7963499930dc773f18256f":"T385E4B","0x5c8426a122bf473a068e6d9dd5d2d624cbf958f9":"T1CE0CB","0xe0f2c68c96f8f0b8c8867d657a57902ffef05c04":"T7BB814","0x5cad8a1340e624be90adfd787f6f3248ddf17321":"TBB164C","0x276ef112eb67bfe49815057cc878a1a01e9194cb":"TD17DEA","0xce186c79e36ed53ee057ac598f1fa69a88a699d7":"T956681","0x22fbf74b4269a00e27816fa9e5aeb43fde0be529":"T4FE688","0xa9ad3421c8953294367d3b2f6efb9229c690cacb":"T0E100A","0x338c0c071380d7cb6237a04ef64d36bea3273fda":"TB8C96C","0xd7b7e7ddcaf501cec5946bbe8c05c4a468162523":"T1A3366","0x62f6fba6a03423e0581e17fd70bf3da36132071e":"TC31293","0xadfc13326ccac637f37722fca23b35c37a522c56":"TAD973B","0x3616ab424cd95dd16a30689eaaa062d48d1705fb":"TD9AA14","0xc746398306baee53906066200be5f7805ad4b548":"TF405E9"}};
+'use strict';
+const W='WQKI',U='USDT',addr=Object.fromEntries(Object.entries(C.names).map(([a,k])=>[k,a]));
+const key=(a,b)=>[a,b].sort().join('/'), edges=p=>p.slice(1).map((b,i)=>key(p[i],b)), keys=Array.from(new Set(C.routes.flatMap(edges)));
+const reverse=p=>p.slice().reverse(), scale=t=>t===W?10n**18n:10n**6n, cost=(x,t,px)=>Number(x)/Number(scale(t))*(t===W?px:1);
+const uint=x=>BigInt(x).toString(16).padStart(64,'0'), pad=s=>s.slice(2).padStart(64,'0');
+const ceil=(x,y)=>(x+y-1n)/y;
+function ordered(book,a,b){
+ const r=book[key(a,b)];
+ if(!r)return null;
+ return a<b?r:reverse(r)
+}
+function out(book,path,x){
+ for(let i=1;i<path.length;i++){
+  const r=ordered(book,path[i-1],path[i]);
+  if(!r||x<=0n)return 0n;
+  x=x*997n*r[1]/(r[0]*1000n+x*997n);
+ }
+ return x
+}
+function need(book,path,y){
+ for(let i=path.length-1;i>0;i--){
+  const r=ordered(book,path[i-1],path[i]);
+  if(!r||y<=0n||r[1]<=y)return null;
+  y=(r[0]*1000n*y)/((r[1]-y)*997n)+1n;
+ }
+ return y
+}
+function mid(book){
+ const r=ordered(book,W,U);
+ if(!r||r[0]<=0n||r[1]<=0n)throw Error('缺少基准池');
+ return Number(r[1]*1000000000000n)/Number(r[0])
+}
+function movement(p,book,prev){
+ if(!prev)return null;
+ let change=null;
+ for(const k of edges(p)){
+  if(!prev[k])continue;
+  const [a,b]=book[k],[x,y]=prev[k];
+  const v=Math.abs((Number(b*x)/Number(a*y)-1)*100);
+  if(change===null||v>change)change=v;
+ }
+ return change
+}
+function scan(book,opts,prev=null,paths=C.routes){
+ const spot=mid(book),px=opts.px||spot,gas=opts.gas*px,slip=BigInt(opts.bps);
+ if(![opts.gas,px,opts.budget,opts.buffer,opts.limit,opts.w,opts.u].every(Number.isFinite)||opts.gas<=0||px<=0||opts.budget<=0||slip<0n||slip>=10000n||Math.min(opts.w,opts.u,opts.buffer,opts.limit)<0)throw Error('请核对金额与费率');
+ const live=paths.filter(p=>edges(p).every(k=>book[k]?.every(v=>v>0n))),results=[];
+ for(const dir of [W,U]){
+  const to=dir===W?U:W,cap=Math.min(opts.budget/(dir===W?px:1),dir===W?opts.w:opts.u);
+  const max=BigInt(Math.floor(cap*1e6))*(scale(dir)/1000000n);
+  if(!max)continue;
+  const forward=live.map(p=>dir===W?p:reverse(p));
+  const legs=forward.map(path=>({path,set:new Set(edges(path))}));
+  for(const {path,set} of legs){
+   const hedge=legs.filter(z=>![...z.set].some(k=>set.has(k))).map(z=>reverse(z.path));
+   let single=null,covered=null;
+   const sizes=new Set([max,...[1,2,5,10,20,50,100,200,500,1000].map(n=>BigInt(Math.floor(n/(dir===W?px:1)*1e6))*(scale(dir)/1000000n)),...Array.from({length:24},(_,i)=>max*BigInt(i+1)/24n)]);
+   for(const x of sizes){
+    if(x<=0n||x>max)continue;
+    const y=out(book,path,x),low=y*(10000n-slip)/10000n;
+    if(!low)continue;
+    const marked=cost(low,to,px)-cost(x,dir,px)-gas-opts.buffer;
+    const delta=cost(y-out(book,[dir,to],x),to,px);
+    const item={path,x,y,low,dir,to,marked,delta,move:movement(path,book,prev)};
+    if(!single||marked>single.net)single={...item,net:marked};
+    for(const back of hedge){
+     const raw=need(book,back,x);
+     if(raw===null)continue;
+     const cover=ceil(raw*10000n,10000n-slip);
+     if(cover>low)continue;
+     const net=cost(low-cover,to,px)-2*gas-opts.buffer;
+     if(!covered||net>covered.net)covered={...item,net,cover,raw,back};
+    }
+   }
+   if(single)results.push(single);
+   if(covered)results.push(covered);
+  }
+ }
+ return {spot,px,live:live.length,results:results.sort((a,b)=>b.net-a.net)}
+}
+let seq=0;
+const READ=new Set(['eth_chainId','eth_getBlockByNumber','eth_call']);
+async function rpc(host,method,params,ms=4800){
+ if(!C.rpc.includes(host)||!READ.has(method))throw Error('只读限制');
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),ms),id=++seq;
+ try{
+  const r=await fetch(host,{method:'POST',body:JSON.stringify({jsonrpc:'2.0',id,method,params}),headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:ctrl.signal});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const j=await r.json();if(j.error||j.id!==id||j.result==null)throw Error('读取失败');return j.result
+ }finally{clearTimeout(timer)}
+}
+async function header(host,tag){
+ const h=await rpc(host,'eth_getBlockByNumber',[tag,false],3800);
+ const age=Date.now()/1000-Number(h.timestamp);
+ if(!Number.isSafeInteger(Number(h.number))||!/^0x[a-f0-9]{64}$/i.test(h.hash)||!Number.isFinite(age)||age>150||age< -45)throw Error('区块过期或设备时钟异常');
+ return h
+}
+async function probe(host){
+ const [id,h]=await Promise.all([rpc(host,'eth_chainId',[],3200),header(host,'latest')]);
+ if(Number(id)!==20181205)throw Error('网络不匹配');return {host,h}
+}
+async function call(host,tag,to,data){
+ const r=await rpc(host,'eth_call',[{to,data},tag]);
+ if(!/^0x([a-f0-9]{64})+$/i.test(r))throw Error('返回格式不符');
+ return r.slice(2).match(/.{64}/g).map(x=>BigInt('0x'+x))
+}
+const cache=new Map();
+async function pool(host,tag,k){
+ const [a,b]=k.split('/'),A=addr[a],B=addr[b];
+ let info=cache.get(k);
+ if(!info){
+  const [n]=await call(host,tag,C.f,'0xe6a43905'+pad(A)+pad(B));
+  if(n<=0n||n>=2n**160n)throw Error('无此池');
+  const pair='0x'+n.toString(16).padStart(40,'0');
+  const [[t0],[t1]]=await Promise.all(['0x0dfe1681','0xd21220a7'].map(s=>call(host,tag,pair,s)));
+  if(!((t0===BigInt(A)&&t1===BigInt(B))||(t1===BigInt(A)&&t0===BigInt(B))))throw Error('池币种不匹配');
+  info={pair,flip:t0!==BigInt(A)};cache.set(k,info)
+ }
+ const [x,y,ts]=await call(host,tag,info.pair,'0x0902f1ac');
+ if(!ts||!x||!y||x>=2n**112n||y>=2n**112n)throw Error('储备缺失');
+ return info.flip?[y,x]:[x,y]
+}
+async function parallel(list,limit,fn){
+ let i=0;await Promise.all(Array.from({length:limit},async()=>{while(i<list.length){const n=i++;await fn(list[n],n)}}))
+}
+async function verifyLeg(host,tag,path,raw,expected,exactOut){
+ const data=(exactOut?'0x1f00ca74':'0xd06ca61f')+uint(raw)+uint(64)+uint(path.length)+path.map(t=>pad(addr[t])).join('');
+ const r=await call(host,tag,C.router,data);
+ if(r.length!==2+path.length||r[0]!==32n||r[1]!==BigInt(path.length))return false;
+ return exactOut?r.at(-1)===raw&&r[2]===expected:r[2]===raw&&r.at(-1)===expected
+}
+async function verifyRows(s,items){
+ const arr=[...new Set(items)];
+ await parallel(arr,3,async r=>{
+  try{
+   r.checked=await verifyLeg(s.host,s.h.number,r.path,r.x,r.y,false);
+   if(r.checked&&r.back)r.checked=await verifyLeg(s.host,s.h.number,r.back,r.x,r.raw,true)
+  }catch{r.checked=false}
+ })
+}
+async function snapshot(progress,last){
+ const probes=await Promise.allSettled(C.rpc.map(probe));
+ const hosts=probes.filter(x=>x.status==='fulfilled').map(x=>x.value).sort((a,b)=>Number(b.h.number)-Number(a.h.number));
+ if(!hosts.length)throw Error('没有取得新鲜的 QKI 区块，请检查网络与设备时间后重试');
+ for(const {host,h} of hosts.slice(0,3)){
+  if(Number(h.number)<Math.max(last||0,Number(hosts[0].h.number)-2))continue;
+  const book={};
+  try{
+   const k=key(W,U);
+   const [[dw],[du],base]=await Promise.all([call(host,h.number,addr[W],'0x313ce567'),call(host,h.number,addr[U],'0x313ce567'),pool(host,h.number,k)]);
+   if(dw!==18n||du!==6n)throw Error('精度错误');book[k]=base;
+   let count=1;
+   await parallel(keys.filter(v=>v!==k),5,async v=>{
+    try{book[v]=await pool(host,h.number,v)}catch{}
+    progress(++count)
+   });
+   if(!C.routes.slice(1).some(p=>edges(p).every(t=>book[t])))continue;
+   if((await header(host,h.number)).hash!==h.hash)continue;
+   return {book,host,h}
+  }catch{}
+ }
+ throw Error('无法完成同一区块的交叉核对，请稍后重试')
+}
+const $=id=>document.getElementById(id),fmt=(x,n=5)=>Number(x.toFixed(n)).toString(),sz=(x,t)=>fmt(Number(x)/Number(scale(t)),t===U?6:8)+' '+t;
+let mode=0,more=false,current=null,last=null,historyRows=[],busy=false,auto=false,timer=null,revision=0;
+const ids=['w','u','budget','gas','bps','buffer','limit','px'];
+function options(){
+ const o={};
+ for(const id of ids){
+  const el=$(id);
+  if(!el.checkValidity()||(!el.value&&id!=='px'))throw Error('请填写有效的模拟库存及成本');
+  o[id]=Number(el.value)
+ }
+ return o
+}
+function status(s,bad=false){$('state').textContent=s;$('state').className='status'+(bad?' bad':'')}
+function fresh(s){const age=Date.now()/1000-Number(s.h.timestamp);return age>=-45&&age<=150}
+function topRows(a){
+ return [W,U].flatMap(t=>[false,true].flatMap(b=>a.filter(r=>r.dir===t&&!!r.back===b).slice(0,3)))
+}
+function showItem(r){
+ const hedged=!!r.back, tax=[...r.path,...(r.back||[])].includes('CCT2');
+ const flag=r.checked===true?'路由报价一致':r.checked===false?'报价未通过':'仅储备模型';
+ const line=(k,v)=>'<div class="info"><span>'+k+'</span><b>'+v+'</b></div>';
+ return '<article class="item"><h2>'+r.path.join(' → ')+'</h2>'+
+ '<span class="chip light">'+flag+'</span><span class="chip">'+(tax?'CCT2 动态税待核':'实际到账待核')+'</span>'+
+ '<div class="edge '+(r.checked&&r.net>=current.opts.limit&&r.net>0?'pos':'')+'">'+(r.net>0?'+':'')+fmt(r.net,6)+' USDT</div>'+
+ '<small>'+(hedged?'模拟补回差额':'单边估值差额')+' · 已扣假设成本</small>'+
+ line('卖出',sz(r.x,r.dir))+line('池端预计换入',sz(r.y,r.to))+line('扣滑点后估计',sz(r.low,r.to))+
+ (hedged?'<p class="hint">补回路线　'+r.back.join(' → ')+'</p>'+line('预留补回成本',sz(r.cover,r.to))+line('目标补回',sz(r.x,r.dir)):line('比同量直换多得（折算）',fmt(r.delta,6)+' USDT'))+
+ line('Gas 假设合计',fmt(current.opts.gas*(hedged?2:1),7)+' QKI')+
+ (r.move!=null?line('途经池最大价格变动',fmt(r.move,4)+'%'):'')+'</article>'
+}
+function render(){
+ $('mode0').className=mode?'':'on';$('mode1').className=mode?'on':'';
+ $('label').textContent=mode?'补回同量原币':'换入后持有';
+ $('why').textContent=mode?'换入金额扣滑点，再减去异池补回成本、两笔 Gas 和预留。找不到使换入量足够补回的路线时留空。':'无需换回原币。将换入资产扣滑点后按参考价折算，减去卖出估值、一笔 Gas 和预留。';
+ $('cards').innerHTML='';$('summary').textContent='';$('more').hidden=true;
+ if(!current)return;
+ const side=$('direction').value,all=current.results.filter(r=>!!r.back===!!mode&&(side==='both'||side===r.dir));
+ const checked=all.filter(r=>r.checked===true),watch=checked.filter(r=>r.net>0&&r.net>=current.opts.limit);
+ $('summary').textContent=all.length?'核对一致 '+checked.length+' 条 · 超过或达到门槛 '+watch.length+' 条（未核税）':'本轮无符合数量和库存条件的路线。';
+ const list=all.slice().sort((a,b)=>Number(b.checked===true)-Number(a.checked===true)||b.net-a.net);
+ const picks=side==='both'?[W,U].map(t=>list.find(r=>r.dir===t)).filter(Boolean):[];
+ const items=[...new Set([...picks,...list])];
+ $('cards').innerHTML=items.slice(0,more?items.length:6).map(showItem).join('');
+ $('more').hidden=items.length<=6;$('more').textContent=more?'收起':'展开全部 '+items.length+' 条'
+}
+function clearView(){
+ current=null;$('price').textContent=$('count').textContent='—';$('stamp').textContent='等待区块';
+ $('coverage').textContent='尚无有效快照。报价缺失时不判定为零机会。';render()
+}
+function logView(){
+ let a=current.results.filter(x=>x.checked);
+ const row=[W,U].flatMap(t=>[false,true].map(h=>{
+  const best=a.find(r=>r.dir===t&&!!r.back===h);
+  return best?t+' 卖出 / '+(h?'补回':'持有')+'　'+fmt(best.net,5)+' USDT':''
+ })).filter(Boolean);
+ const n=Number(current.h.number);
+ historyRows=historyRows.filter(x=>x.n!==n);
+ historyRows.unshift({n,s:row.join('<br>')||'无核对一致的样本'});historyRows.length=Math.min(historyRows.length,30);
+ $('events').innerHTML=historyRows.map(x=>'<li><b>区块 '+x.n+'</b><br>'+x.s+'</li>').join('')
+}
+function schedule(){
+ clearTimeout(timer);
+ if(auto&&!document.hidden)timer=setTimeout(update,15000)
+}
+async function update(){
+ if(busy)return;
+ busy=true;clearTimeout(timer);$('go').disabled=$('apply').disabled=true;
+ const v=revision;
+ try{
+  const opts=options();
+  status('正在核对 QKI 网络和最新区块…');
+  const s=await snapshot(n=>{if(v===revision)status('正在读取同一区块的储备　'+n+' / '+keys.length)},last?Number(last.h.number):0);
+  if(v!==revision)return;
+  const compare=last&&Number(s.h.number)>Number(last.h.number)&&Number(s.h.timestamp)-Number(last.h.timestamp)<180;
+  const calc=scan(s.book,opts,compare?last.book:null);
+  status('核对候选的路由报价…');
+  await verifyRows(s,topRows(calc.results));
+  if((await header(s.host,s.h.number)).hash!==s.h.hash)throw Error('区块已变化，快照已丢弃');
+  if(v!==revision)return;
+  current={...s,...calc,opts};last=s;more=false;
+  $('price').textContent=fmt(calc.spot,7);$('count').textContent=calc.live+' / '+C.routes.length;
+  $('stamp').textContent='区块 '+Number(s.h.number);
+  $('coverage').textContent='估值价 '+fmt(calc.px,7)+' USDT · '+Object.keys(s.book).length+' / '+keys.length+' 个池有储备。'+(calc.live<C.routes.length?'仅统计已读路线。':'')+'门槛 '+opts.limit+' USDT。';
+  const time=new Date(Number(s.h.timestamp)*1000+28800000).toISOString().slice(5,19).replace('T',' ');
+  const mismatch=calc.results.some(r=>r.checked===false);
+  status('北京时间 '+time+' · '+(mismatch?'部分报价核对失败':calc.live<C.routes.length?'路径覆盖不完整':'快照已核对'),mismatch||calc.live<C.routes.length);
+  render();logView()
+ }catch(e){
+  if(v===revision){clearView();status(e.message?.match(/[\u4e00-\u9fa5]/)?e.message:'公开节点响应异常，请重试',true)}
+ }finally{busy=false;$('go').disabled=$('apply').disabled=false;schedule()}
+}
+$('mode0').onclick=()=>{mode=0;more=false;render()};$('mode1').onclick=()=>{mode=1;more=false;render()};
+$('direction').onchange=()=>{more=false;render()};$('more').onclick=()=>{more=!more;render()};
+$('apply').onclick=$('go').onclick=update;
+function switchAuto(value){
+ auto=value;$('auto').textContent=auto?'暂停连续观察':'开启连续观察';$('auto').setAttribute('aria-pressed',String(auto));clearTimeout(timer)
+}
+$('auto').onclick=()=>{switchAuto(!auto);if(auto)update()};
+for(const k of ids)$(k).oninput=()=>{revision++;switchAuto(false);clearView();historyRows=[];$('events').innerHTML='';status('参数已更改，请应用并刷新。')};
+function expire(){if(current&&!fresh(current)){clearView();status('快照已过期，请刷新。',true)}}
+setInterval(expire,5000);
+document.addEventListener('visibilitychange',()=>{clearTimeout(timer);expire();if(!document.hidden&&auto)update()});
+render();update();
+</script></body></html>
